@@ -1,12 +1,14 @@
 import express from "express";
 import cors from "cors";
 import searchRoutes from "./routes/search.js";
+import destinationRoutes from "./routes/destinations.js";
 
 const app = express();
 
 app.use(cors());
 app.use(express.json());
 app.use(searchRoutes);
+app.use(destinationRoutes);
 
 // Basic health check
 app.get("/", (req, res) => {

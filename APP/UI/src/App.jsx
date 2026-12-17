@@ -1,11 +1,17 @@
 import "./App.css";
 import reactLogo from "./assets/react.svg";
+import PopularDestinations from "./components/PopularDestinations.jsx";
+
 export default function App() {
+  const handleDestinationClick = (destination) => {
+    alert(`Search flights to ${destination.city} (${destination.code})`);
+  };
+
   return (
     <div className='App'>
       <div className='hero-section'>
-        <h1 style={{ color: "#00c6ff" }}>Enosis 🌱</h1>
-        <p className='subtitle'>Self-service Deployments</p><p>{window._env_.key1}</p>
+        <h1 style={{ color: "#00c6ff" }}>SkyBook ✈️</h1>
+        <p className='subtitle'>Find the best flights</p>
         <div className='circle-container'>
           {[...Array(8)].map((_, i) => (
             <div
@@ -17,12 +23,9 @@ export default function App() {
           <a href='https://react.dev' target='_blank'>
             <img src={reactLogo} className='logo react' alt='React logo' />
           </a>
-          <br />
-          <span style={{ fontSize: "1.5rem", color: "#00c6ff" }}>
-            Built from React Seed Code
-          </span>
         </div>
       </div>
+      <PopularDestinations onDestinationClick={handleDestinationClick} />
     </div>
   );
 }
