@@ -1,0 +1,5 @@
+name: flight-booking-app-ui
+runtime: nodejs
+description: Pulumi project for ECSServiceStaticALB3
+template:
+  config: {}

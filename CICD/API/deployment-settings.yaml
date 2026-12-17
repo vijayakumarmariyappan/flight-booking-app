@@ -1,0 +1,39 @@
+# Application workflow
+#
+# Pulumi Deployments settings for stacks created by this workflow. Enosis reads
+# this file at project-creation time and again whenever a branch is remapped,
+# then POSTs the composed result to the Pulumi Cloud deployment-settings API.
+#
+# Only policy lives here. Everything identifying a particular project --
+# repository, branch, stack name, repoDir, and every credential -- is supplied
+# by Enosis at apply time and cannot be set from this file.
+
+schemaVersion: 1
+workflowKey: application
+
+# Pulumi applies organization-level defaults when true. Enosis has always sent
+# false, so each workflow states its settings in full and nothing is inherited
+# implicitly.
+inheritSettings: false
+
+github:
+  # Deploy on every commit to the stack's branch.
+  deployCommits: true
+
+  # When to run a preview on pull requests:
+  #   always               -- every branch
+  #   never                -- no branch
+  #   long-lived-branches  -- only environment branches (dev/qa/prod)
+  previewPullRequests: long-lived-branches
+
+  # Path triggers. Omit to use the Enosis default, which is everything except
+  # the stack's own repoDir: ["**", "!<repoDir>/**"]. A project whose branch
+  # config carries explicit monorepo triggers overrides both.
+  # paths:
+  #   - "**"
+
+operation:
+  # Run before pulumi up/preview. ${STACK} expands to the fully-qualified stack
+  # name (organization/project/stack).
+  preRunCommands:
+    - pulumi stack select ${STACK}

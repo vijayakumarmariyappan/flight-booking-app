@@ -1,0 +1,23 @@
+# Node dependencies
+node_modules
+npm-debug.log*
+yarn.lock
+package-lock.json
+
+# Build outputs (don’t send to build context)
+dist
+.git
+.gitignore
+.DS_Store
+build
+.cache
+.next
+out
+
+# OS & editor junk
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+s

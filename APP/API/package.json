@@ -1,0 +1,17 @@
+{
+  "name": "basic-node-app-for-api-deployment-demo",
+  "version": "1.0.0",
+  "description": "Simple Express app to expose environment variables for Enosis ECS demo",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "cors": "^2.8.6"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

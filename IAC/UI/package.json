@@ -1,0 +1,28 @@
+{
+  "name": "ecsservicestaticalb3",
+  "version": "1.0.0",
+  "description": "Pulumi infrastructure for ECSServiceStaticALB3, composed from the shared component rather than a copy of it",
+  "main": "index.ts",
+  "scripts": {
+    "build": "tsc",
+    "start": "pulumi up",
+    "preview": "pulumi preview",
+    "destroy": "pulumi destroy",
+    "postinstall": "node build-components.cjs"
+  },
+  "dependencies": {
+    "@pulumi/pulumi": "^3.96.0",
+    "@pulumi/random": "^4.14.0",
+    "@pulumi/aws": "^6.67.0",
+    "@pulumi/docker-build": "^0.0.4",
+    "@aws-sdk/client-elastic-load-balancing-v2": "^3.0.0",
+    "enosis-iac-components": "git+https://github.com/aenetworks-gto/.enosis.iac.code.registry.git#3cf4899b8a55b132b114aa186df9b91dc1752024"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "typescript": "^5.0.0"
+  },
+  "overrides": {
+    "@pulumi/aws": "$@pulumi/aws"
+  }
+}
