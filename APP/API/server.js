@@ -1,10 +1,12 @@
 import express from "express";
 import cors from "cors";
+import searchRoutes from "./routes/search.js";
 
 const app = express();
 
-// Enable dynamic CORS — allow all origins (safe for testing)
 app.use(cors());
+app.use(express.json());
+app.use(searchRoutes);
 
 // Basic health check
 app.get("/", (req, res) => {
